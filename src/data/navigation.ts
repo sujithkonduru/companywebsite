@@ -16,8 +16,8 @@ export const NAV_ITEMS: NavItem[] = [
 export const WING_DESTINATIONS = {
   edtech: {
     label: 'Stackenzo EdTech',
-    url: '/edtech',
-    external: false,
+    url: 'https://edtech-website-three.vercel.app/',
+    external: true,
   },
   rnd: {
     label: 'Stackenzo R&D',

@@ -64,10 +64,10 @@ export function Footer() {
             </h3>
             <ul className="space-y-3 text-sm">
               <li>
-                <Link to={WING_DESTINATIONS.edtech.url} className="inline-flex items-center gap-1.5 hover:text-[#E8450A] transition-colors">
+                <a href={WING_DESTINATIONS.edtech.url} className="inline-flex items-center gap-1.5 hover:text-[#E8450A] transition-colors">
                   <span>01 · EdTech</span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-[#C8963E]" />
-                </Link>
+                </a>
               </li>
               <li>
                 <a href={WING_DESTINATIONS.rnd.url} className="inline-flex items-center gap-1.5 hover:text-[#E8450A] transition-colors">
