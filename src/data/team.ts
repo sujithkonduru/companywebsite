@@ -1,0 +1,210 @@
+import type { OrgNode } from '../types';
+
+/**
+ * Editable Organization Tree data for Stackenzo.
+ * Confirmed leadership & core team members are preserved with neutral placeholder portraits
+ * until official employee photographs are supplied in public/images/team/.
+ */
+export const ORG_TREE: OrgNode = {
+  id: 'md-syamanth',
+  name: 'Syamanth Vishnu',
+  designation: 'Managing Director (MD)',
+  shortLine: 'Executive Vision & Multi-Wing Strategy',
+  wing: 'executive',
+  isConfirmed: true,
+  bio: 'Leads Stackenzo’s overall corporate vision, strategic partnerships, and alignment across IT Services, EdTech, and Research & Development.',
+  responsibilities: [
+    'Defines long-term company vision across IT Services, EdTech, and R&D',
+    'Leads strategic enterprise, institutional, and government partnerships',
+    'Oversees executive governance and multi-wing innovation direction',
+  ],
+  skills: ['Corporate Strategy', 'Ecosystem Leadership', 'Partnerships'],
+  children: [
+    {
+      id: 'aceo-thoufiq',
+      name: 'Shaik Thoufiq',
+      designation: 'Additional CEO',
+      shortLine: 'Operations, Growth & Execution',
+      wing: 'executive',
+      isConfirmed: true,
+      bio: 'Drives operational excellence, cross-wing execution, and organizational scaling across Stackenzo.',
+      responsibilities: [
+        'Oversees day-to-day company operations and cross-department execution',
+        'Drives business growth, client delivery quality, and operational scale',
+        'Aligns engineering, EdTech, and R&D milestones with corporate targets',
+      ],
+      skills: ['Operations', 'Business Growth', 'Execution'],
+    },
+    {
+      id: 'head-it',
+      name: 'IT Services Head (Placeholder)',
+      designation: 'Head of IT Services',
+      shortLine: 'Enterprise Software, Web, Mobile & Cloud',
+      wing: 'it-services',
+      isConfirmed: false,
+      bio: 'Editable leadership node for the IT Services wing. Update name, bio, and portrait in src/data/team.ts.',
+      responsibilities: [
+        'Leads client software architecture, web/mobile delivery, and SLA quality',
+        'Manages project scoping, sprint planning, and engineering standards',
+        'Mentors frontend, backend, and QA engineering teams',
+      ],
+      skills: ['Software Architecture', 'Client Delivery', 'Cloud & DevOps'],
+      children: [
+        {
+          id: 'core-sujith',
+          name: 'Sujith',
+          designation: 'Technical Core Team Member',
+          shortLine: 'Full-Stack & System Architecture',
+          wing: 'it-services',
+          isConfirmed: true,
+          bio: 'Core engineering contributor focused on building reliable software architectures, scalable backend APIs, and production web platforms.',
+          responsibilities: [
+            'Architects and builds full-stack web applications and RESTful APIs',
+            'Ensures code quality, database performance, and system scalability',
+            'Collaborates across IT Services and core product builds',
+          ],
+          skills: ['React', 'TypeScript', 'Node.js', 'System Design'],
+          children: [
+            {
+              id: 'emp-fe-1',
+              name: 'Frontend Engineer (Placeholder)',
+              designation: 'Frontend Developer',
+              shortLine: 'React, Tailwind & Interactive UI',
+              wing: 'it-services',
+              isConfirmed: false,
+              bio: 'Editable employee node under IT Services. Update in src/data/team.ts.',
+              responsibilities: [
+                'Implements responsive React & Tailwind CSS user interfaces',
+                'Optimizes frontend performance and accessibility standards',
+              ],
+              skills: ['React', 'Tailwind CSS', 'Accessibility'],
+            },
+          ],
+        },
+        {
+          id: 'core-chaithanya',
+          name: 'Chaithanya',
+          designation: 'Technical Core Team Member',
+          shortLine: 'Application Engineering & Delivery',
+          wing: 'it-services',
+          isConfirmed: true,
+          bio: 'Core engineering contributor specializing in application development, technical problem-solving, and end-to-end digital product delivery.',
+          responsibilities: [
+            'Develops core application modules across client and internal platforms',
+            'Handles API integrations, testing, and production deployments',
+            'Supports technical troubleshooting and continuous feature delivery',
+          ],
+          skills: ['Full-Stack Dev', 'APIs', 'Product Delivery'],
+          children: [
+            {
+              id: 'emp-qa-1',
+              name: 'QA & DevOps Engineer (Placeholder)',
+              designation: 'Quality & Cloud Engineer',
+              shortLine: 'Testing, CI/CD & Reliability',
+              wing: 'it-services',
+              isConfirmed: false,
+              bio: 'Editable employee node under IT Services. Update in src/data/team.ts.',
+              responsibilities: [
+                'Runs end-to-end regression testing and CI/CD deployment pipelines',
+                'Monitors cloud uptime, containers, and release stability',
+              ],
+              skills: ['Automated Testing', 'Docker', 'CI/CD'],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'head-edtech',
+      name: 'Cyril',
+      designation: 'Deputy Head – EdTech',
+      shortLine: 'Robotics Labs, Workshops & SkillEngine',
+      wing: 'edtech',
+      isConfirmed: true,
+      bio: 'Shapes Stackenzo’s EdTech wing—leading SkillEngine assessments, robotics programs, college workshops, and institutional lab setups.',
+      responsibilities: [
+        'Directs school robotics programs, college workshops, and internship tracks',
+        'Leads institutional Robotic Lab Setup planning and curriculum alignment',
+        'Bridges industry skill requirements with student career readiness',
+      ],
+      skills: ['EdTech Strategy', 'Curriculum Design', 'Skill Intelligence'],
+      children: [
+        {
+          id: 'lead-robotics',
+          name: 'Robotics Lab Lead (Placeholder)',
+          designation: 'Lead Robotics & STEM Trainer',
+          shortLine: 'School/College Labs & Kids Robotics',
+          wing: 'edtech',
+          isConfirmed: false,
+          bio: 'Editable team lead node for Robotics Training & Lab Setup. Update in src/data/team.ts.',
+          responsibilities: [
+            'Designs hands-on Arduino, sensor, and STEM lab modules',
+            'Conducts faculty training and campus robotics lab installations',
+          ],
+          skills: ['Arduino', 'STEM Pedagogy', 'Lab Setup'],
+          children: [
+            {
+              id: 'emp-trainer-1',
+              name: 'STEM Instructor (Placeholder)',
+              designation: 'Robotics & Workshop Trainer',
+              shortLine: 'Hands-on Student Mentorship',
+              wing: 'edtech',
+              isConfirmed: false,
+              bio: 'Editable employee node under EdTech. Update in src/data/team.ts.',
+              responsibilities: [
+                'Delivers interactive school robotics and college IoT workshops',
+                'Mentors students on hardware assembly and coding projects',
+              ],
+              skills: ['Robotics Kits', 'IoT Workshops', 'Mentoring'],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'head-rnd',
+      name: 'Charan',
+      designation: 'Head of Research & Development',
+      shortLine: 'Applied AI, EyeVision & SkillEngine R&D',
+      wing: 'rnd',
+      isConfirmed: true,
+      bio: 'Directs Stackenzo’s R&D wing—leading applied AI research, EyeVision computer vision, SkillEngine intelligence, and new product incubation.',
+      responsibilities: [
+        'Leads applied R&D across AI, computer vision (EyeVision), and SkillEngine',
+        'Evaluates emerging technologies and guides experimental prototypes',
+        'Transitions validated lab research into production Stackenzo products',
+      ],
+      skills: ['Applied AI', 'Computer Vision', 'R&D Prototyping'],
+      children: [
+        {
+          id: 'lead-ai-rnd',
+          name: 'AI Research Associate (Placeholder)',
+          designation: 'ML & Computer Vision Researcher',
+          shortLine: 'Model Training & Lab Validation',
+          wing: 'rnd',
+          isConfirmed: false,
+          bio: 'Editable researcher node under R&D. Update in src/data/team.ts.',
+          responsibilities: [
+            'Trains and benchmarks computer vision and NLP/LLM models',
+            'Documents experimental findings and model evaluation metrics',
+          ],
+          skills: ['Python', 'PyTorch', 'OpenCV'],
+        },
+        {
+          id: 'lead-embedded-rnd',
+          name: 'Embedded Engineer (Placeholder)',
+          designation: 'Hardware & IoT Prototype Engineer',
+          shortLine: 'PCB, Firmware & Sensor Integration',
+          wing: 'rnd',
+          isConfirmed: false,
+          bio: 'Editable hardware/embedded node under R&D. Update in src/data/team.ts.',
+          responsibilities: [
+            'Develops embedded firmware and sensor hardware prototypes',
+            'Integrates edge compute modules with real-time telemetry dashboards',
+          ],
+          skills: ['Embedded C++', 'ESP32', 'Automation'],
+        },
+      ],
+    },
+  ],
+};
