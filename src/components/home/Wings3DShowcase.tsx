@@ -162,13 +162,23 @@ export function Wings3DShowcase() {
                 </div>
 
                 <div className="pt-3">
-                  <Link
-                    to={wing.destination}
-                    className={`inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all group-hover:translate-x-0.5 ${wing.ctaStyle}`}
-                  >
-                    <span>{wing.ctaLabel}</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
+                  {wing.destination.startsWith('http') ? (
+                    <a
+                      href={wing.destination}
+                      className={`inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all group-hover:translate-x-0.5 ${wing.ctaStyle}`}
+                    >
+                      <span>{wing.ctaLabel}</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </a>
+                  ) : (
+                    <Link
+                      to={wing.destination}
+                      className={`inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all group-hover:translate-x-0.5 ${wing.ctaStyle}`}
+                    >
+                      <span>{wing.ctaLabel}</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>

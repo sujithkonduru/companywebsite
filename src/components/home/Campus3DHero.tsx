@@ -504,10 +504,10 @@ export function Campus3DHero() {
       <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 my-auto">
         {!visibleWing ? (
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#C8963E]/45 bg-[#070B16]/75 backdrop-blur-md px-4 py-1.5 text-xs font-mono uppercase tracking-[0.24em] text-[#FDF0E6] mb-5">
+            {/* <div className="inline-flex items-center gap-2.5 rounded-full border border-[#C8963E]/45 bg-[#070B16]/75 backdrop-blur-md px-4 py-1.5 text-xs font-mono uppercase tracking-[0.24em] text-[#FDF0E6] mb-5">
               <span className="h-2 w-2 rounded-full bg-[#E8450A] animate-pulse" />
               <span>STACKENZO PRIVATE LIMITED</span>
-            </div>
+            </div> */}
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06]">
               Three Wings. One Vision. Endless Possibilities.
@@ -570,13 +570,23 @@ export function Campus3DHero() {
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Link
-                  to={visibleWing.url}
-                  className={`inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-all ${visibleWing.accent}`}
-                >
-                  <span>{visibleWing.ctaLabel}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                {visibleWing.url.startsWith('http') ? (
+                  <a
+                    href={visibleWing.url}
+                    className={`inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-all ${visibleWing.accent}`}
+                  >
+                    <span>{visibleWing.ctaLabel}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <Link
+                    to={visibleWing.url}
+                    className={`inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-all ${visibleWing.accent}`}
+                  >
+                    <span>{visibleWing.ctaLabel}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
                 <button
                   type="button"
                   onClick={() => focusRoom('tour')}

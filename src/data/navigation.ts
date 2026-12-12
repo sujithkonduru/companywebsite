@@ -21,8 +21,8 @@ export const WING_DESTINATIONS = {
   },
   rnd: {
     label: 'Stackenzo R&D',
-    url: '/rnd',
-    external: false,
+    url: 'https://rn-d-website.vercel.app/',
+    external: true,
   },
   it: {
     label: 'Stackenzo IT Solutions',
