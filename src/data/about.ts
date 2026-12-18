@@ -63,3 +63,113 @@ export const JOURNEY_TIMELINE = [
       'Placeholder milestone: Expanding enterprise partnerships, R&D prototypes, and institutional robotics & AI labs.',
   },
 ];
+
+export const STACKENZO_STRUCTURE = {
+  governance: {
+    badge: 'Executive Governance',
+    title: 'Unified Leadership & Cross-Wing Alignment',
+    description:
+      'Led by the Managing Director and Additional CEO, Stackenzo operates as a single integrated ecosystem where strategic partnerships, quality standards, and talent pipelines flow seamlessly across all three operational wings.',
+    pillars: [
+      'Cross-wing resource & talent sharing',
+      'Unified quality, SLA & security governance',
+      'Direct industry–academia partnership alignment',
+    ],
+  },
+  ecosystemLoop: [
+    {
+      step: 'R&D Invents',
+      detail: 'Identifies real-world bottlenecks and builds validated AI, computer vision, and embedded prototypes.',
+    },
+    {
+      step: 'IT Services Scales',
+      detail: 'Hardens prototypes into production web, mobile, and cloud SaaS platforms for clients and internal products.',
+    },
+    {
+      step: 'EdTech Empowers',
+      detail: 'Translates live industry tech into robotics labs, workshops, and SkillEngine tracks that train future builders.',
+    },
+  ],
+};
+
+export const STACKENZO_METHODOLOGY = [
+  {
+    step: '01',
+    phase: 'Discover & Diagnose',
+    summary:
+      'We begin by mapping the real operational, educational, or technical problem—benchmarking user needs, hardware constraints, and business goals before writing a single line of code.',
+    deliverables: ['Problem & Feasibility Brief', 'Architecture & Lab Blueprint', 'Clear Success Metrics'],
+  },
+  {
+    step: '02',
+    phase: 'Research & Prototype',
+    summary:
+      'Our R&D and engineering leads run rapid experimental sprints—validating AI models, embedded sensors, or interactive UI flows early to eliminate technical risk.',
+    deliverables: ['Working PoC / Hardware Rig', 'Model & Latency Benchmarks', 'UX Wireframe Validation'],
+  },
+  {
+    step: '03',
+    phase: 'Engineer & Validate',
+    summary:
+      'Production teams build modular, tested software or turnkey lab kits with automated QA, clean TypeScript/cloud architectures, and strict reliability checks.',
+    deliverables: ['Production Web / Mobile / SaaS', 'Automated Testing & CI/CD', 'Security & Performance Audit'],
+  },
+  {
+    step: '04',
+    phase: 'Deploy, Train & Scale',
+    summary:
+      'We don’t just hand over a product—we deploy it into live environments, train faculty, teams, or operators, and provide continuous iteration and support.',
+    deliverables: ['Live Rollout & Lab Commissioning', 'Hands-On Team / Faculty Training', 'Ongoing SLA & Iteration'],
+  },
+];
+
+export const ECOSYSTEM_BENEFITS = [
+  {
+    id: 'students',
+    audience: 'Students & Institutions',
+    tagline: 'From classroom theory to hands-on industry readiness.',
+    accent: 'edtech' as const,
+    summary:
+      'Stackenzo equips schools, colleges, and learners with real engineering exposure—replacing rote memorization with hardware labs, live software builds, and measurable skill intelligence.',
+    benefits: [
+      'Turnkey school & college Robotics, IoT, and AI Lab setups with curriculum',
+      'Hands-on workshops, bootcamps, and mentored real-world project internships',
+      'SkillEngine assessments that benchmark coding, logic, and career readiness',
+      'Direct exposure to production tools used across IT Services and R&D labs',
+    ],
+    ctaLabel: 'Explore EdTech & Labs',
+    ctaPath: '/edtech',
+  },
+  {
+    id: 'industries',
+    audience: 'Industries & Enterprises',
+    tagline: 'Applied R&D, automation, and reliable enterprise engineering.',
+    accent: 'rnd' as const,
+    summary:
+      'Industrial and enterprise partners gain a dedicated innovation arm capable of solving domain-specific automation, computer vision, and large-scale software challenges.',
+    benefits: [
+      'Custom R&D prototyping in Computer Vision (EyeVision), Edge AI, and IoT',
+      'Scalable multi-tenant SaaS, ERP/operations platforms, and API integrations',
+      'Dedicated software support and production hardening for experimental R&D',
+      'Access to a vetted talent pipeline trained on modern engineering workflows',
+    ],
+    ctaLabel: 'Explore R&D Lab',
+    ctaPath: '/rnd',
+  },
+  {
+    id: 'businesses',
+    audience: 'Businesses & Startups',
+    tagline: 'Fast, cost-effective digital transformation built to scale.',
+    accent: 'it' as const,
+    summary:
+      'Whether launching a new digital product or modernizing legacy operations, businesses get an end-to-end technology partner focused on speed, clarity, and measurable ROI.',
+    benefits: [
+      'High-converting websites, mobile apps, and custom cloud software delivery',
+      'Rapid MVP validation so startups can launch and iterate without bloat',
+      'Transparent milestone tracking, clean architecture, and long-term maintenance',
+      'Single-partner convenience across branding, software, and AI automation',
+    ],
+    ctaLabel: 'Explore IT Services',
+    ctaPath: '/services',
+  },
+];

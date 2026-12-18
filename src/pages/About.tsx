@@ -3,22 +3,36 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  Briefcase,
+  CheckCircle2,
   Compass,
+  Factory,
+  GraduationCap,
+  Layers,
   Lightbulb,
   ShieldCheck,
   Sparkles,
   Users,
+  Workflow,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AboutLaptopHero } from '../components/about/AboutLaptopHero';
 import { Reveal } from '../components/common/Reveal';
 import { SafeImage } from '../components/common/SafeImage';
 import { SectionHeading } from '../components/common/SectionHeading';
+import { Tilt3DCard } from '../components/common/Tilt3DCard';
 import { PageTransition } from '../components/layout/PageTransition';
-import { CORE_VALUES, JOURNEY_TIMELINE, MISSION_VISION } from '../data/about';
+import {
+  CORE_VALUES,
+  ECOSYSTEM_BENEFITS,
+  JOURNEY_TIMELINE,
+  MISSION_VISION,
+  STACKENZO_METHODOLOGY,
+  STACKENZO_STRUCTURE,
+} from '../data/about';
 import { THREE_WINGS } from '../data/home';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const VALUE_ICONS = [Lightbulb, ShieldCheck, Users, Award, BookOpen];
 
@@ -68,116 +82,16 @@ export default function About() {
       'Discover Stackenzo’s story, mission, vision, core values, journey timeline, and three specialized business wings.',
   });
 
-  const reducedMotion = useReducedMotion();
-  const [activeHeroLens, setActiveHeroLens] = useState(0);
   const [activeChapter, setActiveChapter] = useState(0);
   const [activeMilestone, setActiveMilestone] = useState(0);
 
-  const heroLenses = [
-    {
-      label: 'Innovation Studio',
-      tag: 'Stackenzo HQ',
-      image: '/images/about/innovation-studio.webp',
-    },
-    {
-      label: 'Robotics & Workshops',
-      tag: 'EdTech',
-      image: '/images/edtech/robotics-bootcamp.webp',
-    },
-    {
-      label: 'Applied Research Lab',
-      tag: 'R&D',
-      image: '/images/rnd/rnd-solutions.webp',
-    },
-    {
-      label: 'SaaS & Engineering',
-      tag: 'IT Services',
-      image: '/images/services/saas-engineering.webp',
-    },
-  ];
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    const timer = window.setInterval(() => {
-      setActiveHeroLens((prev) => (prev + 1) % 4);
-    }, 3800);
-    return () => window.clearInterval(timer);
-  }, [reducedMotion]);
-
-  const activeLens = heroLenses[activeHeroLens];
   const chapter = STORY_CHAPTERS[activeChapter];
   const milestone = JOURNEY_TIMELINE[activeMilestone];
 
   return (
     <PageTransition>
-      {/* Interactive Layered Photographic Hero (No Globe) */}
-      <section className="relative min-h-[100svh] lg:h-screen flex items-center pt-24 pb-12 overflow-hidden bg-[#070B19] text-white">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeLens.image}
-            initial={{ opacity: 0, scale: 1.06 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 z-0"
-          >
-            <SafeImage
-              src={activeLens.image}
-              alt={activeLens.label}
-              loading="eager"
-              containerClassName="h-full w-full"
-              className="h-full w-full object-cover"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#070B19]/92 via-[#070B19]/72 to-[#070B19]/40"
-            />
-          </motion.div>
-        </AnimatePresence>
-
-        <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 rounded-3xl bg-white/10 backdrop-blur-2xl backdrop-saturate-150 border border-white/20 p-7 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]">
-            <span className="inline-block rounded-full border border-[#E8450A]/50 bg-[#E8450A]/20 px-4 py-1 text-xs font-mono uppercase tracking-[0.2em] text-[#FDF0E6] mb-4">
-              About Stackenzo
-            </span>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-              Bridging Industry, Education &amp; Innovation.
-            </h1>
-            <p className="mt-5 text-base sm:text-lg text-slate-200 leading-relaxed">
-              Stackenzo is a technology-driven company operating across three interconnected wings—EdTech, Research
-              &amp; Development, and IT Services. We believe hands-on STEM education, applied research, and software
-              engineering belong together in one ecosystem.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="#how-it-works"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#E8450A] hover:bg-[#cf3c08] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(232,69,10,0.35)] transition-all"
-              >
-                <span>Explore Our Story</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <Link
-                to="/team"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 px-5 py-3 text-sm font-semibold text-white transition-colors"
-              >
-                <span>Meet Our Team</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Stackenzo Logo Watermark in Open Space */}
-          <div
-            aria-hidden="true"
-            className="lg:col-span-5 hidden lg:flex items-center justify-center pointer-events-none select-none"
-          >
-            <img
-              src="/images/logo-icon.png"
-              alt=""
-              className="w-72 xl:w-88 h-auto opacity-15 drop-shadow-[0_0_60px_rgba(232,69,10,0.28)]"
-            />
-          </div>
-        </div>
-      </section>
+      {/* Interactive 3D Laptop + Google Search Hero */}
+      <AboutLaptopHero />
 
       {/* Mission & Vision */}
       <section className="py-20 sm:py-28 bg-white dark:bg-[#070B19]">
@@ -387,28 +301,244 @@ export default function About() {
         </div>
       </section>
 
-      {/* Three Wings Summary */}
+      {/* Complete Organizational Structure & Closed-Loop Ecosystem */}
       <section className="py-20 sm:py-28 bg-white dark:bg-[#070B19]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow="Our Structure" title="Three Specialized Wings." />
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+          <SectionHeading
+            eyebrow="Our Structure"
+            title="How Stackenzo Is Organized."
+            description="One unified governance layer guiding three specialized wings that feed innovation, engineering, and talent into one another."
+          />
+
+          {/* Executive Governance Banner */}
+          <Reveal>
+            <div className="rounded-3xl bg-gradient-to-br from-[#0A0E1C] via-[#10172B] to-[#1A1320] text-white border border-white/10 p-7 sm:p-10 shadow-xl">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-7 space-y-4">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#C8963E]/45 bg-[#C8963E]/15 px-3.5 py-1 text-xs font-mono uppercase tracking-[0.2em] text-[#FDF0E6]">
+                    <Layers className="h-3.5 w-3.5 text-[#C8963E]" />
+                    {STACKENZO_STRUCTURE.governance.badge}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                    {STACKENZO_STRUCTURE.governance.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    {STACKENZO_STRUCTURE.governance.description}
+                  </p>
+                </div>
+                <div className="lg:col-span-5 space-y-2.5">
+                  {STACKENZO_STRUCTURE.governance.pillars.map((pillar) => (
+                    <div
+                      key={pillar}
+                      className="flex items-center gap-3 rounded-2xl bg-white/6 border border-white/10 px-4 py-3 text-xs sm:text-sm text-slate-200"
+                    >
+                      <CheckCircle2 className="h-4 w-4 text-[#C8963E] shrink-0" />
+                      <span>{pillar}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Three Specialized Wings */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {THREE_WINGS.map((wing) => (
               <Link
                 key={wing.key}
                 to={wing.path}
-                className="group rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7 hover:border-[#E8450A]/60 transition-all hover:-translate-y-1"
+                className="group rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7 hover:border-[#E8450A]/60 transition-all hover:-translate-y-1 flex flex-col justify-between"
               >
-                <span
-                  className={`inline-block rounded-full border px-3 py-1 text-[11px] font-mono mb-3 ${wing.badgeClass}`}
-                >
-                  {wing.badge}
-                </span>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-[#E8450A] transition-colors">
-                  {wing.title}
-                </h3>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{wing.description}</p>
+                <div>
+                  <span
+                    className={`inline-block rounded-full border px-3 py-1 text-[11px] font-mono mb-3 ${wing.badgeClass}`}
+                  >
+                    {wing.badge}
+                  </span>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-[#E8450A] transition-colors">
+                    {wing.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {wing.description}
+                  </p>
+                </div>
+                <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-mono text-[#E8450A]">
+                  <span>Explore Wing</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                </div>
               </Link>
             ))}
+          </div>
+
+          {/* Closed-Loop Ecosystem Flow */}
+          <Reveal delay={0.05}>
+            <div className="rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+              <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#E8450A] mb-5">
+                Closed-Loop Wing Synergy
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {STACKENZO_STRUCTURE.ecosystemLoop.map((item, idx) => (
+                  <div
+                    key={item.step}
+                    className="relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5"
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-mono text-xs text-[#C8963E]">0{idx + 1}</span>
+                      {idx < STACKENZO_STRUCTURE.ecosystemLoop.length - 1 && (
+                        <ArrowRight className="hidden md:block h-4 w-4 text-slate-400" />
+                      )}
+                    </div>
+                    <h4 className="text-base font-bold text-slate-900 dark:text-white">{item.step}</h4>
+                    <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Stackenzo Methodology */}
+      <section className="py-20 sm:py-28 bg-slate-50 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Our Methodology"
+            title="From Real-World Problem to Scalable Impact."
+            description="Every software build, R&D prototype, and institutional robotics lab follows a disciplined 4-stage engineering methodology."
+          />
+
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {STACKENZO_METHODOLOGY.map((stage, idx) => (
+              <Reveal key={stage.step} delay={idx * 0.05}>
+                <div className="relative h-full rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#E8450A] to-[#C8963E] font-mono text-sm font-bold text-white shadow-sm">
+                        {stage.step}
+                      </span>
+                      <Workflow className="h-4 w-4 text-slate-400" />
+                    </div>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">{stage.phase}</h3>
+                    <p className="mt-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {stage.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800 space-y-2">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                      Key Outputs
+                    </div>
+                    {stage.deliverables.map((del) => (
+                      <div
+                        key={del}
+                        className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300"
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#E8450A] shrink-0" />
+                        <span>{del}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom Impact Section: Beneficial to Students, Industries & Businesses */}
+      <section className="py-20 sm:py-28 bg-white dark:bg-[#070B19]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Ecosystem Impact"
+            title="How Stackenzo Empowers Students, Industries & Businesses."
+            description="By uniting education, applied research, and software delivery under one roof, Stackenzo creates measurable value for every stakeholder."
+            align="center"
+          />
+
+          <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-7">
+            {ECOSYSTEM_BENEFITS.map((group, idx) => {
+              const Icon =
+                group.id === 'students'
+                  ? GraduationCap
+                  : group.id === 'industries'
+                    ? Factory
+                    : Briefcase;
+              const accentStyles =
+                group.accent === 'edtech'
+                  ? {
+                      glow: 'rgba(232, 69, 10, 0.22)',
+                      bar: 'from-[#E8450A] to-amber-500',
+                      badge: 'bg-[#E8450A]/12 text-[#E8450A] border-[#E8450A]/30',
+                    }
+                  : group.accent === 'rnd'
+                    ? {
+                        glow: 'rgba(139, 92, 246, 0.22)',
+                        bar: 'from-purple-500 to-fuchsia-500',
+                        badge:
+                          'bg-purple-500/12 text-purple-600 dark:text-purple-300 border-purple-500/30',
+                      }
+                    : {
+                        glow: 'rgba(14, 165, 233, 0.22)',
+                        bar: 'from-sky-500 to-teal-400',
+                        badge: 'bg-sky-500/12 text-sky-600 dark:text-sky-300 border-sky-500/30',
+                      };
+
+              return (
+                <Reveal key={group.id} delay={idx * 0.06}>
+                  <Tilt3DCard glowColor={accentStyles.glow} maxTilt={7} className="h-full rounded-3xl">
+                    <div className="relative h-full rounded-3xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-7 sm:p-8 flex flex-col justify-between overflow-hidden">
+                      <div
+                        aria-hidden="true"
+                        className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${accentStyles.bar}`}
+                      />
+
+                      <div>
+                        <div className="flex items-center justify-between gap-3 mb-5">
+                          <div
+                            className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${accentStyles.badge}`}
+                          >
+                            <Icon className="h-6 w-6" />
+                          </div>
+                          <span className="font-mono text-xs text-slate-400">0{idx + 1}</span>
+                        </div>
+
+                        <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+                          {group.audience}
+                        </h3>
+                        <p className="mt-1 text-xs font-mono text-[#E8450A]">{group.tagline}</p>
+                        <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                          {group.summary}
+                        </p>
+
+                        <ul className="mt-5 space-y-2.5">
+                          {group.benefits.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200"
+                            >
+                              <CheckCircle2 className="h-4 w-4 text-[#E8450A] mt-0.5 shrink-0" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="mt-7 pt-5 border-t border-slate-200/80 dark:border-slate-800">
+                        <Link
+                          to={group.ctaPath}
+                          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white hover:text-[#E8450A] dark:hover:text-[#FF8A5B] transition-colors"
+                        >
+                          <span>{group.ctaLabel}</span>
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      </div>
+                    </div>
+                  </Tilt3DCard>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

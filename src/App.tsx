@@ -2,7 +2,9 @@ import { AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { AskStackenzoAI } from './components/common/AskStackenzoAI';
 import { CustomCursor } from './components/common/CustomCursor';
+import { ScrollToTopButton } from './components/common/ScrollToTopButton';
 import { StackenzoPreloader } from './components/common/StackenzoPreloader';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
@@ -95,6 +97,8 @@ export default function App() {
           </div>
           <Footer />
         </div>
+        <ScrollToTopButton />
+        <AskStackenzoAI />
       </BrowserRouter>
     </ThemeProvider>
   );

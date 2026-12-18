@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
-import { Cinematic360Hero } from '../components/common/Cinematic360Hero';
 import { ImageRevealCard } from '../components/common/ImageRevealCard';
 import { Reveal } from '../components/common/Reveal';
 import { PageTransition } from '../components/layout/PageTransition';
+import { ProjectsShowcaseHero } from '../components/projects/ProjectsShowcaseHero';
 import { PROJECT_CASE_STUDIES } from '../data/projects';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
@@ -23,35 +23,9 @@ export default function Projects() {
 
   return (
     <PageTransition>
-      <Cinematic360Hero
-        variant="projects"
-        layout="split"
-        badge="Projects & Case Studies"
-        badgeClass="border-[#E8450A]/45 bg-[#E8450A]/20 text-[#FDF0E6]"
-        title="Solutions Built for Real-World Impact."
-        description="Explore Stackenzo delivered platforms and case studies across EdTech, Research & Development, and IT Services."
-        posterSrc="/images/services/corporate-workspace.webp"
-        rightSlot={
-          <div className="grid grid-cols-2 gap-3">
-            {[
-              { name: 'SkillEngine', tag: 'R&D · EdTech AI' },
-              { name: 'EyeVision', tag: 'R&D · Vision AI' },
-              { name: 'IRCSCH App', tag: 'IT · Healthcare' },
-              { name: 'Car24 Travels', tag: 'IT · Mobility' },
-            ].map((proj) => (
-              <div
-                key={proj.name}
-                className="rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 p-4"
-              >
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#E8450A]">{proj.tag}</div>
-                <div className="font-bold text-white text-sm sm:text-base mt-1">{proj.name}</div>
-              </div>
-            ))}
-          </div>
-        }
-      />
+      <ProjectsShowcaseHero onSelectDepartment={setActiveDept} />
 
-      <section className="py-16 sm:py-24 bg-white dark:bg-[#070B19]">
+      <section id="projects-grid" className="py-16 sm:py-24 bg-white dark:bg-[#070B19]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-2 mb-12">
             {DEPARTMENTS.map((dept) => (

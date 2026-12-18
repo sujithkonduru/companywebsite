@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="bg-tho" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="65%" stop-color="#0A0E1C"/>
+      <stop offset="100%" stop-color="#452212"/>
+    </linearGradient>
+    <radialGradient id="glow-tho" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#E8450A" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#E8450A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg-tho)"/>
+  <rect width="240" height="240" fill="url(#glow-tho)"/>
+  <!-- Blazer -->
+  <path d="M38 240C42 190 76 168 120 168C164 168 198 190 202 240H38Z" fill="#1E293B"/>
+  <path d="M94 170L120 216L146 170H94Z" fill="#E2E8F0"/>
+  <!-- Neck -->
+  <rect x="104" y="138" width="32" height="36" rx="14" fill="#CE8E66"/>
+  <!-- Ears -->
+  <ellipse cx="78" cy="108" rx="7" ry="12" fill="#C48259"/>
+  <ellipse cx="162" cy="108" rx="7" ry="12" fill="#C48259"/>
+  <!-- Head -->
+  <rect x="80" y="60" width="80" height="90" rx="38" fill="#DBA078"/>
+  <!-- Beard -->
+  <path d="M82 114C82 138 98 152 120 152C142 152 158 138 158 114V122C158 142 142 156 120 156C98 156 82 142 82 122V114Z" fill="#292524"/>
+  <!-- Hair -->
+  <path d="M78 92C78 58 98 44 120 44C144 44 162 58 162 92C154 76 140 70 120 70C100 70 86 76 78 92Z" fill="#1C1917"/>
+  <!-- Eyes & Brows -->
+  <path d="M93 95H109" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>
+  <path d="M131 95H147" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="101" cy="104" r="3.2" fill="#1C1917"/>
+  <circle cx="139" cy="104" r="3.2" fill="#1C1917"/>
+  <!-- Smile -->
+  <path d="M108 128C114 133 126 133 132 128" stroke="#7C442B" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

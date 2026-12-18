@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="bg-chi" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#134E4A"/>
+      <stop offset="100%" stop-color="#070B19"/>
+    </linearGradient>
+    <radialGradient id="glow-chi" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg-chi)"/>
+  <rect width="240" height="240" fill="url(#glow-chi)"/>
+  <!-- Collared Shirt -->
+  <path d="M40 240C44 192 78 170 120 170C162 170 196 192 200 240H40Z" fill="#1E293B"/>
+  <path d="M96 170L120 202L144 170H96Z" fill="#2DD4BF" opacity="0.85"/>
+  <!-- Neck -->
+  <rect x="104" y="138" width="32" height="36" rx="14" fill="#CE8E66"/>
+  <!-- Ears -->
+  <ellipse cx="78" cy="108" rx="7" ry="12" fill="#C48259"/>
+  <ellipse cx="162" cy="108" rx="7" ry="12" fill="#C48259"/>
+  <!-- Head -->
+  <rect x="80" y="60" width="80" height="90" rx="38" fill="#DBA078"/>
+  <!-- Hair -->
+  <path d="M78 94C78 58 98 44 120 44C144 44 162 58 162 94C154 78 136 74 120 74C102 74 86 78 78 94Z" fill="#171717"/>
+  <!-- Eyes -->
+  <circle cx="101" cy="105" r="3.2" fill="#171717"/>
+  <circle cx="139" cy="105" r="3.2" fill="#171717"/>
+  <!-- Smile -->
+  <path d="M107 127C113 134 127 134 133 127" stroke="#7C442B" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

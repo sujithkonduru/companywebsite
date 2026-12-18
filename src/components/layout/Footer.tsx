@@ -102,7 +102,14 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-[#E8450A] mt-0.5 shrink-0" />
-                <span>{COMPANY_INFO.address}</span>
+                <a
+                  href={COMPANY_INFO.mapDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  {COMPANY_INFO.address}
+                </a>
               </li>
             </ul>
 

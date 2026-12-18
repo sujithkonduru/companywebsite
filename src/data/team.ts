@@ -11,6 +11,7 @@ export const ORG_TREE: OrgNode = {
   designation: 'Managing Director (MD)',
   shortLine: 'Executive Vision & Multi-Wing Strategy',
   wing: 'executive',
+  image: '/images/team/syamanth.svg',
   isConfirmed: true,
   bio: 'Leads Stackenzo’s overall corporate vision, strategic partnerships, and alignment across IT Services, EdTech, and Research & Development.',
   responsibilities: [
@@ -26,6 +27,7 @@ export const ORG_TREE: OrgNode = {
       designation: 'Additional CEO',
       shortLine: 'Operations, Growth & Execution',
       wing: 'executive',
+      image: '/images/team/thoufiq.svg',
       isConfirmed: true,
       bio: 'Drives operational excellence, cross-wing execution, and organizational scaling across Stackenzo.',
       responsibilities: [
@@ -56,6 +58,7 @@ export const ORG_TREE: OrgNode = {
           designation: 'Technical Core Team Member',
           shortLine: 'Full-Stack & System Architecture',
           wing: 'it-services',
+          image: '/images/team/sujith.svg',
           isConfirmed: true,
           bio: 'Core engineering contributor focused on building reliable software architectures, scalable backend APIs, and production web platforms.',
           responsibilities: [
@@ -87,6 +90,7 @@ export const ORG_TREE: OrgNode = {
           designation: 'Technical Core Team Member',
           shortLine: 'Application Engineering & Delivery',
           wing: 'it-services',
+          image: '/images/team/chaithanya.svg',
           isConfirmed: true,
           bio: 'Core engineering contributor specializing in application development, technical problem-solving, and end-to-end digital product delivery.',
           responsibilities: [
@@ -120,6 +124,7 @@ export const ORG_TREE: OrgNode = {
       designation: 'Deputy Head – EdTech',
       shortLine: 'Robotics Labs, Workshops & SkillEngine',
       wing: 'edtech',
+      image: '/images/team/cyril.svg',
       isConfirmed: true,
       bio: 'Shapes Stackenzo’s EdTech wing—leading SkillEngine assessments, robotics programs, college workshops, and institutional lab setups.',
       responsibilities: [
@@ -167,6 +172,7 @@ export const ORG_TREE: OrgNode = {
       designation: 'Head of Research & Development',
       shortLine: 'Applied AI, EyeVision & SkillEngine R&D',
       wing: 'rnd',
+      image: '/images/team/charan.svg',
       isConfirmed: true,
       bio: 'Directs Stackenzo’s R&D wing—leading applied AI research, EyeVision computer vision, SkillEngine intelligence, and new product incubation.',
       responsibilities: [

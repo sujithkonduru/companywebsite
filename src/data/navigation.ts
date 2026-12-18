@@ -37,7 +37,11 @@ export const COMPANY_INFO = {
   tagline: 'Learn • Build • Inspire',
   email: 'hello@stackenzo.com',
   phone: '+91 9247577906',
-  address: '25/13/474 NGO Colony, BV Nagar, Nellore, Andhra Pradesh - 524004, India',
+  address: 'No. 5, 16-13-228, 5th Line, Harinathpuram, Nellore, Andhra Pradesh - 524003, India',
+  mapDirectionsUrl:
+    'https://www.google.com/maps?rlz=1C1GCEA_enIN1180IN1180&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXURIA3vjUw6MWv8NKYZUlCC&daddr=no+5,+16-13-228,+1st+St,+Harinathpuram,+Nellore,+Andhra+Pradesh+524003',
+  mapEmbedUrl:
+    'https://maps.google.com/maps?q=no+5,+16-13-228,+1st+St,+Harinathpuram,+Nellore,+Andhra+Pradesh+524003&t=&z=16&ie=UTF8&iwloc=&output=embed',
   socials: {
     linkedin: 'https://www.linkedin.com',
     instagram: 'https://www.instagram.com',
